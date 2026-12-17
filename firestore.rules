@@ -1,0 +1,38 @@
+rules_version = '2';
+// Troque SEU_EMAIL ao colar no console. O e-mail real não fica neste repositório público.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email == 'SEU_EMAIL'
+        && request.auth.token.email_verified == true;
+    }
+    match /noticias/{id} {
+      allow read: if resource.data.publicado == true || admin();
+      allow write: if admin();
+    }
+    match /musicas/{id} {
+      allow read: if resource.data.publicado == true || admin();
+      allow write: if admin();
+    }
+    match /camisetas/{id} {
+      allow read: if resource.data.publicado == true || admin();
+      allow write: if admin();
+    }
+    match /banners/{id} {
+      allow read: if resource.data.publicado == true || admin();
+      allow write: if admin();
+    }
+    match /midia/{id} {
+      allow get: if true;
+      allow list, write: if admin();
+    }
+    match /config/site {
+      allow read: if true;
+      allow write: if admin();
+    }
+    match /privado/{id} {
+      allow read, write: if admin();
+    }
+  }
+}

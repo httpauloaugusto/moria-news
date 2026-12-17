@@ -1,0 +1,20 @@
+{
+  "marca": "Moriá News",
+  "url": "https://httpauloaugusto.github.io/moria-news/",
+  "repositorio": "https://github.com/httpauloaugusto/moria-news",
+  "redes": {
+    "youtube": "https://www.youtube.com/@moria-art",
+    "instagram": "https://www.instagram.com/moriaart1/",
+    "tiktok": "https://www.tiktok.com/@moriaart1",
+    "loja": "https://moriastore.com.br/",
+    "plataformas": "https://linktr.ee/moriaart"
+  },
+  "firebase": {
+    "apiKey": "",
+    "authDomain": "",
+    "projectId": "",
+    "storageBucket": "",
+    "messagingSenderId": "",
+    "appId": ""
+  }
+}
