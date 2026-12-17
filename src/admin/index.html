@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel | Moriá News</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="barra-topo"><div class="larg topo"><span class="marca">Moriá News</span><nav id="menu" hidden aria-label="Painel">
+<button type="button" data-tela="noticias">Notícias</button><button type="button" data-tela="musicas">Músicas</button><button type="button" data-tela="camisetas">Camisetas</button><button type="button" data-tela="banners">Banners</button><button type="button" data-tela="config">Configurações</button><button type="button" id="sair">Sair</button></nav></div></header>
+<main class="larg">
+<p id="aviso" role="status" aria-live="polite" hidden></p>
+<p id="carregando">Carregando o painel…</p>
+<section id="entrar" hidden><h1>Painel do site</h1><p id="entrar-msg">Entre com a conta Google autorizada.</p><button type="button" class="botao" id="btn-entrar">Entrar com Google</button></section>
+
+<section id="tela-lista" hidden>
+<div class="cabeca"><h1 id="lista-titulo"></h1><div class="acoes"><a class="botao vazado" id="atualizar" target="_blank" rel="noopener">Atualizar o site agora</a><button type="button" class="botao" id="novo"></button></div></div>
+<p class="dica" id="lista-dica"></p>
+<div id="vazio" class="caixa" hidden><h2>O banco está vazio</h2><p>O site mostra o conteúdo inicial. Traga as notícias, músicas e camisetas para cá e edite o que quiser.</p><button type="button" class="botao" id="importar">Trazer o conteúdo inicial</button></div>
+<ul id="lista" class="lista"></ul>
+</section>
+
+<section id="tela-editar" hidden>
+<button type="button" class="link" id="voltar">Voltar para a lista</button>
+<h1 id="editar-titulo"></h1>
+<form id="form" novalidate>
+<div class="colunas"><fieldset id="campos"></fieldset>
+<fieldset><legend>Imagem ou GIF</legend><div id="midia"></div>
+<label class="botao vazado enviar"><span id="enviar-texto">Adicionar imagem ou GIF</span><input type="file" id="arquivo" accept="image/*"></label>
+<p class="dica" id="midia-dica"></p></fieldset></div>
+<div class="barra"><button class="botao" id="salvar">Salvar</button><button type="button" class="botao perigo" id="excluir">Excluir</button></div>
+</form></section>
+
+<section id="tela-config" hidden><h1>Configurações</h1><form id="form-config">
+<fieldset><legend>Links</legend>
+<label>Canal no YouTube<input name="youtube" type="url"></label><label>Loja de camisetas<input name="loja" type="url"></label>
+<label>Instagram<input name="instagram" type="url"></label><label>TikTok<input name="tiktok" type="url"></label><label>Plataformas de música<input name="plataformas" type="url"></label></fieldset>
+<fieldset><legend>Logo</legend><div id="logo"></div><label class="botao vazado enviar"><span>Enviar logo</span><input type="file" id="arquivo-logo" accept="image/*"></label><p class="dica">Sem logo, o site mostra o nome escrito.</p></fieldset>
+<fieldset><legend>Publicação</legend>
+<label class="marcar"><input type="checkbox" name="indexar"> Liberar o site para o Google e as IAs</label>
+<label class="marcar"><input type="checkbox" name="oficial"> Este é o site oficial do canal</label>
+<p class="dica">Marque “oficial” só com autorização do canal. Desmarcado, o rodapé diz que o site é independente.</p></fieldset>
+<div class="barra"><button class="botao" id="salvar-config">Salvar configurações</button></div></form></section>
+</main>
+<dialog id="confirma"><h2>Excluir?</h2><p id="confirma-nome"></p><p>Não dá para desfazer. Para só tirar do site, desmarque “Mostrar no site”.</p>
+<form method="dialog" class="acoes"><button class="botao vazado" value="nao">Manter</button><button class="botao perigo" value="sim">Excluir</button></form></dialog>
+<script type="module" src="admin.js"></script>
+</body></html>
