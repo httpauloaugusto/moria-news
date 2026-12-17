@@ -110,7 +110,7 @@ const venda = (u) => { const x = new URL(u); if (x.hostname.endsWith("moriastore
 
 /* ---------- peças de página ---------- */
 const v = {};
-for (const a of ["site.css", "site.js", "icone.svg"]) v[a] = createHash("sha1").update(await readFile(`src/assets/${a}`)).digest("hex").slice(0, 8);
+for (const a of ["site.css", "site.js", "icone.png"]) v[a] = createHash("sha1").update(await readFile(`src/assets/${a}`)).digest("hex").slice(0, 8);
 const capa = (m, t = "mqdefault") => m.midia[0]?.src || `https://i.ytimg.com/vi/${m.yt}/${t}.jpg`;
 const imgNoticia = (n, t = "maxresdefault") => n.midia[0]?.src || (n.yt ? `https://i.ytimg.com/vi/${n.yt}/${t}.jpg` : "");
 const porExtenso = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).replace(/^1 /, "1º ");
@@ -126,8 +126,8 @@ const camiseta = (c) => {
   const m = musicas.find((x) => x.slug === c.musica), i = c.midia[0];
   return `<li><a href="${esc(venda(c.link))}" ${fora}><img src="${esc(i.src)}" width="${i.w || 1200}" height="${i.h || 1200}" alt="${esc(i.alt || c.titulo)}" loading="lazy"><span class="titulo">${esc(c.titulo)}</span>${m ? `<span class="ref">Da música ${esc(m.titulo)}</span>` : ""}${c.preco > 0 ? `<span class="ref">${brl(c.preco)}</span>` : ""}<span class="ver">Ver na loja</span></a></li>`;
 };
-const marca = logo ? `<img src="${esc(logo.src)}" alt="Moriá News" height="72">` : "Moriá News";
-const jornalLD = { "@type": "NewsMediaOrganization", "@id": URL_SITE + "#moria-news", name: "Moriá News", url: URL_SITE, logo: URL_SITE + "assets/icone.svg", description: "Notícias sobre o canal Moriá Art: lançamentos, músicas e camisetas." };
+const marca = logo ? `<img src="${esc(logo.src)}" alt="Moriá News" height="72">` : `<img class="simbolo" src="${BASE}assets/simbolo.webp" width="285" height="400" alt="">Moriá News`;
+const jornalLD = { "@type": "NewsMediaOrganization", "@id": URL_SITE + "#moria-news", name: "Moriá News", url: URL_SITE, logo: URL_SITE + "assets/icone.png", description: "Notícias sobre o canal Moriá Art: lançamentos, músicas e camisetas." };
 const grupoLD = { "@type": "MusicGroup", "@id": URL_SITE + "#moria-art", name: "Moriá Art", genre: ["Rock cristão", "Christian rock"], description: "Canal de rock cristão em português com músicas baseadas em passagens e personagens da Bíblia.", url: yt, sameAs: [yt, insta, tiktok, loja].filter(Boolean) };
 
 function pagina({ caminho, titulo, desc, corpo, ld = [], img, classe = "" }) {
@@ -145,7 +145,7 @@ function pagina({ caminho, titulo, desc, corpo, ld = [], img, classe = "" }) {
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Moriá News">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(og)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#cf6a3c">
-<link rel="icon" href="${BASE}assets/icone.svg?v=${v["icone.svg"]}" type="image/svg+xml">
+<link rel="icon" href="${BASE}assets/icone.png?v=${v["icone.png"]}" type="image/png">
 <link rel="alternate" type="application/rss+xml" title="Moriá News" href="${BASE}feed.xml">
 <link rel="preload" href="${BASE}assets/pirata.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${BASE}assets/site.css?v=${v["site.css"]}">
